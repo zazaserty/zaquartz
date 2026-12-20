@@ -116,6 +116,49 @@ En fin de compte, on ne prouve jamais qu’une variable en cause une autre : o
 - La taille de la population (β^ = 0.004, p = 0.721) : aucun effet discernable.
 #### Comparer des modèles : R2 ajusté, AIC et BIC
 ![[Pasted image 20261112173650.png]]
-
+#### Le test F de modèles emboîtés
+![[Pasted image 20261120172833.png]]
+### La vérification des hypothèses
+#### Pourquoi vérifier ?
+![[Pasted image 20261120172855.png]]
+#### Vue d’ensemble : `check_model()`
+![[Pasted image 20261120172907.png]]
+#### Lire les quatre panneaux
+![[Pasted image 20261120172919.png]]
+#### Hypothèse 3 : l’indépendance des erreurs
+![[Pasted image 20261120172929.png]]
+#### La multicolinéarité : définition et diagnostic
+![[Pasted image 20261120172940.png]]
+#### La multicolinéarité : quand s’inquiéter, et quoi faire
+- Un VIF élevé n’est pas un problème dans trois cas ([Allison 2012](https://moodle.unige.ch/pluginfile.php/2860475/mod_resource/content/1/MADI-chapitre5-diapositives.html#/références)) :
+    - sur des variables de contrôle, tant que la variable indépendante d’intérêt garde un VIF faible ;
+    - sur des termes polynomiaux (une variable et son carré) ou d’interaction ;
+    - sur les variables 0/1 d’une variable catégorielle à trois niveaux ou plus.
+- Quand le VIF est élevé ([Gelman et al. 2020](https://moodle.unige.ch/pluginfile.php/2860475/mod_resource/content/1/MADI-chapitre5-diapositives.html#/références)) :
+    - combiner les variables redondantes en un score ;
+    - augmenter n ;
+    - en dernier recours, retirer une variable, au risque d’un biais de variable omise.
+- Ici, tous les VIF sont faibles, inférieurs à 5 : pas de problème de multicolinéarité.
+#### En pratique
+Trois gestes suffisent le plus souvent :
+- Regarder les résidus une fois, les quatre panneaux de [performance::check_model()](https://easystats.github.io/performance/reference/check_model.html). Une courbure ou un entonnoir net demande une transformation ou un autre modèle.
+- Lire les VIF, [performance::check_collinearity()](https://easystats.github.io/performance/reference/check_collinearity.html). Sous 5, rien à faire. Au-delà, réfléchir avant de retirer quoi que ce soit.
+- Rapporter des erreurs standard robustes, section 5.6, ou groupées quand les observations le sont, chapitre 6 et tutorat 4.
+Les tests formels, Shapiro-Wilk, Breusch-Pagan, Durbin-Watson, complètent les graphiques sans les remplacer.
+### Les erreurs standard robustes
+#### Pourquoi des erreurs standard robustes ?
+![[Pasted image 20261120173133.png]]
+#### Classique contre HC3
+![[Pasted image 20261120173143.png]]
+### Synthèse et démarche recommandée
+#### Démarche pour une régression linéaire
+- Formuler le modèle : quelle variable dépendante, quelles variables indépendantes et pourquoi, avec la théorie.
+- Explorer les variables : distributions, nuage de points, corrélation.
+- Estimer avec [lm()](https://rdrr.io/r/stats/lm.html) et présenter avec `table_regression()`.
+- Interpréter les coefficients : signe, taille en unités concrètes, intervalle, valeur p.
+- Évaluer l’ajustement : R2 ajusté, σ^, AIC et BIC, test F emboîté.
+- Vérifier les hypothèses : linéarité, normalité, indépendance, homoscédasticité, multicolinéarité.
+- Corriger si nécessaire : transformation, erreurs standard robustes.
+- Rapporter de manière transparente.
 
 #UNIGE #MADI 
